@@ -1,52 +1,63 @@
-# LUDKA · NFT Playground (демо)
+# LUDKA — Neon Gift Universe (portfolio demo)
 
-Современный адаптивный статический сайт-портфолио в стиле NFT playground. **Всё работает исключительно в браузере, в демонстрационном режиме.** Никаких платежей, ставок на реальные деньги, NFT-транзакций, кошельков, внешних платных API и серверной авторизации.
+Modern responsive NFT and Telegram-inspired gifts playground built with **HTML5, CSS3 and Vanilla JavaScript**, without a build step.
 
-## Содержимое
+## Project contents
 
-- `index.html` — доступная HTML5-разметка, меню и локальный SVG-спрайт иконок.
-- `style.css` — оформление и адаптивные состояния для мобильных / планшетов / десктопов.
-- `script.js` — все данные коллекции и интерактивность на Vanilla JS.
-- `favicon.svg` — векторная иконка сайта.
-- `og-preview.svg` — векторная социальная обложка.
+- `index.html` — semantic layout, SEO/OG meta tags, inline SVG icon sprite.
+- `style.css` — neon glass design, responsive grids, animations and focus states.
+- `script.js` — 28 distinct SVG gift illustrations, UI, local demo inventory, games and storage.
+- `favicon.svg` — standalone scalable favicon.
+- `og-preview.svg` — original vector Open Graph preview.
+- `README.md` — setup and test instructions.
 
-## Запуск локально
+## Launch locally
 
-Откройте `index.html` в браузере. Для полноценной проверки на localhost можно запустить `python -m http.server 8000` в папке проекта и открыть `http://localhost:8000`.
+You can open `index.html` directly in a modern browser. All paths are relative. For more realistic hosting, run a small static server in the project folder:
 
-Google Fonts подгружаются онлайн; если соединения нет, используется системный шрифт. Все NFT-иллюстрации и иконки — собственные SVG без внешних изображений.
+```bash
+python -m http.server 8000
+```
 
-## Публикация на GitHub Pages
+Open `http://localhost:8000`.
 
-1. Создайте новый публичный репозиторий на https://github.com/new, например `ludka-demo`.
-2. Загрузите **все файлы** из этой папки в **корень** репозитория (не помещайте их во вложенную папку). Убедитесь, что есть `index.html`, `style.css`, `script.js`, `favicon.svg` и `og-preview.svg`.
-3. В репозитории откройте **Settings → Pages**.
-4. В **Build and deployment** выберите **Deploy from a branch**, ветку **main**, папку **/(root)** и нажмите **Save**.
-5. После публикации откройте `https://ВАШ-ЛОГИН.github.io/ludka-demo/` (замените логин и название репозитория).
+Fonts load from Google Fonts when online; the browser falls back to installed sans-serif fonts without breaking the layout. **All product art, icons and game logic are entirely local.** No NFT images, paid APIs, authentication, payment services or blockchain requests.
 
-В исходниках используются относительные ссылки (`./style.css`, `./script.js`, `./favicon.svg`), поэтому проект одинаково работает в корне сайта и в подпапке GitHub Pages.
+## Deploy to GitHub Pages
 
-## Возможности
+1. Go to GitHub and **create a new repository**, e.g. `ludka-neon-demo`.
+2. Upload **all six files** from the archive to the **repository root**; commit to `main`. Do **not** upload only the ZIP.
+3. Go to **Settings → Pages**.
+4. Under **Build and deployment**, choose **Deploy from a branch**; select branch **`main`** and folder **`/(root)`**.
+5. Save and open `https://YOUR_USERNAME.github.io/ludka-neon-demo/` after GitHub finishes publishing.
 
-- Коллекция 14 NFT-подарков, 5 редкостей, полнотекстовый поиск и фильтрация.
-- Получение подарков через модальное подтверждение за виртуальные LUD, анимация конфетти, инвентарь и демонстрационная передача (локальное удаление подарка).
-- 6 кейсов и 7 игровых карточек: Crash, Mines, Roulette, Upgrade, Cases, RNG и Clicker.
-- Демо-турнир, динамический локальный рейтинг, четыре задания, прогресс и награды.
-- Демо-бонус, промокоды `LUDKA2026` и `NEBULA`, счётчик пользователей, уведомления, переключатель неонового настроения и демонстрационная форма обратной связи.
-- Прогресс хранится только в `localStorage` данного браузера. Кнопка «Сбросить демо» очищает игровой прогресс.
+`index.html` links only to `./style.css`, `./script.js`, `./favicon.svg` and `./og-preview.svg` so repository subpaths work correctly. For optimal social sharing, replace the relative OG image URL with your published absolute URL after deployment.
 
-## Проверка вручную
+## Features / demo behavior
 
-1. Откройте сайт, затем инструменты разработчика → Console: не должно быть ошибок JavaScript.
-2. Переключите все 5 фильтров редкости, введите `dragon` в поиск — останется карточка Astral Dragon; очистите поиск.
-3. Откройте карточку, подтвердите получение, проверьте toast, баланс и появление предмета в инвентаре; попробуйте его передать.
-4. Запустите Crash и «Забрать», Mines, Roulette, Upgrade, RNG, Clicker; откройте кейс.
-5. Проверьте задания, промокоды, бонус, модальное окно кошелька, переключатель цвета, сброс профиля.
-6. Проверьте ширину экрана 320, 375, 768, 1024 и 1440 px, мобильное меню и отсутствие горизонтальной прокрутки.
-7. Перезагрузите страницу: баланс и инвентарь должны сохраниться.
+- **16 original NFT + 12 original TG gift designs**, each rendered as its own inline SVG with vector paths, custom gradients and rarity glows; five rarities and separate search/filter interfaces.
+- **Mint / Claim:** confirmation dialog → deduct demo-LUD → add to inventory → toast + confetti; persistent via `localStorage`.
+- **Cases:** four capsules, weighted gift pools, 5.2-second horizontal carousel with easing and centered winner; result modal, toast, inventory and case history.
+- **Upgrade:** select an inventory item and a higher-valued target, see chance = `max(1, min(85, round(sourcePrice/targetPrice × 85)))%`; animated progress ring and success/failure states. The source gift is always consumed; target is added only on success. History is saved locally.
+- **Five additional games:** crash (cash-out), mines (safe-cell claim), roulette, clicker and random number generator. Game results use fake points only.
+- **Tournament mockup, task rewards, leaderboard mockup, demo promo codes, theme/mood switch, local feedback acknowledgement, mobile navigation, accessible dialog basics.**
 
-## Принципы и ограничения
+### Demo promo codes
 
-Проект создан для портфолио и демонстрации интерфейсов. Монеты LUD, предметы, вероятности, таблица лидеров, счётчик онлайн и «турнир» — вымышленные значения; присвоение подарка не выпускает NFT. Нет ставок и реальных выигрышей. Форма обратной связи не отправляет адреса никуда. Вся логика на стороне клиента и не подходит для финансовых приложений или игр на реальные деньги.
+- `NEON2026` → +2,000 LUD once per browser profile.
+- `LUDKA` → +750 LUD once per browser profile.
 
-© 2026 LUDKA LAB — demo concept.
+The player starts with 12,000 fake LUD and two sample gifts. Reset the demo in Profile to restore the initial state.
+
+## Important constraints
+
+**This is a fictional local portfolio experience, not a gambling product, exchange, wallet or real NFT minting platform.** All player counts, prizes, odds, gifts and balances are invented. The site has **no real-money transactions, deposits, cash-outs, on-chain transfers, wallet connections or servers**. The "transfer" action merely removes the item from the local demo inventory. Nothing of financial value is issued.
+
+## Maintenance / verification
+
+- Run `node --check script.js` for JS parsing.
+- Check the browser console for runtime errors.
+- Verify filtering and search separately in NFT/TG; test claiming, transfer, all four case rolls, source/target upgrade validation, its successes/failures, promo codes and reset.
+- Test mobile widths around 375px / 768px / 1280px and `prefers-reduced-motion`.
+
+The source code includes comments and intentionally uses no framework/build process.
